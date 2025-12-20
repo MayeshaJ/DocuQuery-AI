@@ -6,11 +6,10 @@ import {
   Trash2, 
   RefreshCw, 
   Clock, 
-  AlertCircle,
   BookOpen,
-  Search,
   MoreVertical,
-  CheckCircle2
+  CheckCircle2,
+  AlertCircle
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -68,29 +67,24 @@ export default function DocumentSidebar({
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-primary" />
-            <h2 className="text-sm font-semibold text-foreground/90 tracking-wide">
-              Your Library
-            </h2>
+            <div>
+              <h2 className="text-sm font-semibold text-foreground/90 tracking-wide">
+                Active Documents
+              </h2>
+              <p className="text-[10px] text-muted-foreground mt-0.5">
+                Session only • Not saved
+              </p>
+            </div>
           </div>
           <Tooltip content="Refresh document list" side="bottom">
             <button
               onClick={onRefresh}
               className="p-2 hover:bg-secondary/80 rounded-lg transition-colors text-muted-foreground hover:text-foreground"
-              aria-label="Refresh library"
+              aria-label="Refresh documents"
             >
               <RefreshCw className="w-3.5 h-3.5" />
             </button>
           </Tooltip>
-        </div>
-        
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-          <input 
-            type="text" 
-            placeholder="Filter documents..." 
-            className="w-full bg-background/50 border border-border/50 rounded-lg py-2 pl-9 pr-3 text-xs focus:outline-none focus:ring-1 focus:ring-primary/30 transition-all placeholder:text-muted-foreground/70"
-            disabled={documents.length === 0}
-          />
         </div>
         
         <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
@@ -106,9 +100,9 @@ export default function DocumentSidebar({
             <div className="w-12 h-12 rounded-full bg-secondary/30 flex items-center justify-center mb-3">
               <FileText className="w-6 h-6 text-muted-foreground/50" />
             </div>
-            <h3 className="text-sm font-medium text-foreground mb-1">Library is empty</h3>
+            <h3 className="text-sm font-medium text-foreground mb-1">No documents uploaded</h3>
             <p className="text-xs text-muted-foreground max-w-[180px]">
-              Upload documents to start building your knowledge base.
+              Upload documents to start asking questions. Documents are only available during this session.
             </p>
           </div>
         ) : (
@@ -177,7 +171,7 @@ export default function DocumentSidebar({
       {/* Footer Actions */}
       {documents.length > 0 && (
         <div className="p-4 border-t border-border/40 bg-secondary/10">
-          <Tooltip content="This will permanently delete all documents and reset the index" side="top">
+          <Tooltip content="Clear all documents from this session. Documents will be lost when the backend restarts." side="top">
             <button
               onClick={handleClearAll}
               className={cn(
@@ -188,7 +182,7 @@ export default function DocumentSidebar({
               )}
             >
               <Trash2 className="w-3.5 h-3.5" />
-              {showClearConfirm ? "Are you sure?" : "Clear Library"}
+              {showClearConfirm ? "Are you sure?" : "Clear Session"}
             </button>
           </Tooltip>
         </div>

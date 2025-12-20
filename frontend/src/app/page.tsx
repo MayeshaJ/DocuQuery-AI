@@ -5,7 +5,6 @@ import UploadZone from "@/components/UploadZone";
 import SampleSelector from "@/components/SampleSelector";
 import QuestionInput from "@/components/QuestionInput";
 import AnswerDisplay from "@/components/AnswerDisplay";
-import DocumentSidebar from "@/components/DocumentSidebar";
 import { Sparkles, MessageSquarePlus, Layers, Command } from "lucide-react";
 import { Tooltip } from "@/components/ui/tooltip";
 
@@ -129,37 +128,10 @@ export default function HomePage() {
     }
   };
 
-  const handleClearAll = async () => {
-    try {
-      const response = await fetch(
-        "http://localhost:8000/api/documents/clear",
-        {
-          method: "DELETE",
-        }
-      );
-
-      if (response.ok) {
-        setDocuments([]);
-        setAnswer("");
-        setCitations([]);
-        setQueryTime(undefined);
-      }
-    } catch (error) {
-      console.error("Error clearing documents:", error);
-    }
-  };
-
   return (
-    <div className="flex h-screen overflow-hidden bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary">
-      {/* Sidebar */}
-      <DocumentSidebar
-        documents={documents}
-        onRefresh={fetchDocuments}
-        onClearAll={handleClearAll}
-      />
-
+    <div className="h-screen overflow-hidden bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary">
       {/* Main Content */}
-      <main className="flex-1 flex flex-col relative min-w-0 bg-gradient-to-b from-background to-secondary/5">
+      <main className="h-full flex flex-col relative min-w-0 bg-gradient-to-b from-background to-secondary/5">
         {/* Header - Minimalist */}
         <header className="absolute top-0 left-0 right-0 h-20 flex items-center px-8 z-20 justify-between pointer-events-none">
           <div className="flex items-center gap-3 pointer-events-auto">
@@ -225,7 +197,7 @@ export default function HomePage() {
                     <div className="space-y-3 max-w-lg">
                       <h3 className="text-2xl font-semibold tracking-tight">Ready to analyze</h3>
                       <p className="text-muted-foreground leading-relaxed">
-                        I've indexed <span className="text-foreground font-medium">{documents.length} documents</span>. 
+                        I've indexed <span className="text-foreground font-medium">{documents.length} {documents.length === 1 ? 'document' : 'documents'}</span> in this session. 
                         <br/>Ask me anything about the content.
                       </p>
                       
