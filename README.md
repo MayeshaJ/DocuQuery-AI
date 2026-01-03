@@ -2,10 +2,9 @@
 
 **NLP-powered document question-answering with layout-aware parsing and GPT-5-mini**
 
-A production-grade system for uploading documents (PDF, images, DOCX) and asking natural-language questions to receive AI-generated answers with precise citations.
+A production-grade system for uploading documents (PDF, DOCX) and asking natural-language questions to receive AI-generated answers with precise citations.
 
-**Course:** COMP 4750 — Natural Language Processing (Final Year)  
-
+**Course:** COMP 4750 — Natural Language Processing
 ---
 
 ## Project Structure
@@ -124,7 +123,7 @@ npm run dev
 ┌───▼────┐  ┌────▼─────┐  ┌──────▼─────┐  ┌──▼──────┐
 │Unstruct│  │  OpenAI  │  │  Upstash   │  │ Logging │
 │ured.io │  │Embeddings│  │   Vector   │  │ & Conf  │
-│        │  │  + GPT-5-mini │  │     DB     │  │         │
+│        │  │+GPT5 mini│  │     DB     │  │         │
 └────────┘  └──────────┘  └────────────┘  └─────────┘
 ```
 
@@ -143,7 +142,6 @@ npm run dev
 
 ## Documentation
 
-- **`docs/NO_HISTORY_DESIGN.md`**: ⚠️ **READ FIRST** - Why documents don't persist (intentional design)
 - **`docs/SETUP.md`**: Detailed setup guide for all phases
 - **`docs/phase1-prd.md`**: Comprehensive PRD with architecture, API specs, testing
 - **`project-proposal.md`**: Academic project proposal
